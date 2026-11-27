@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💘 Una Sorpresa Para Ti</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuente romántica de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- CONTENEDOR PRINCIPAL DE CORAZONES FLOTANTES (FONDO GLOBAL)   -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PANTALLA 1: CONTRASEÑA                                       -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section id="screen-password" class="screen active">
+
+        <!-- Luces suaves decorativas -->
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+        <div class="glow-circle glow-3"></div>
+
+        <div class="card password-card">
+            <!-- Candado animado -->
+            <div class="lock-icon">
+                <div class="lock-body">🔒</div>
+                <div class="lock-shackle"></div>
+            </div>
+
+            <h1 class="password-title">Una Sorpresa Te Espera</h1>
+            <p class="password-subtitle">Ingresa la contraseña secreta para descubrirla</p>
+
+            <!-- Formulario de contraseña -->
+            <form id="password-form" autocomplete="off">
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password-input"
+                        placeholder="••••"
+                        maxlength="4"
+                        inputmode="numeric"
+                        aria-label="Contraseña"
+                    >
+                    <span class="input-icon">🔑</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btn-enter">
+                    <span class="btn-text">Ingresar</span>
+                    <span class="btn-heart">💘</span>
+                </button>
+            </form>
+
+            <!-- Mensaje de error (oculto por defecto) -->
+            <p id="error-message" class="error-message">
+                Ups, contraseña incorrecta. Inténtalo de nuevo ❤️
+            </p>
+
+            <!-- Pista sutil -->
+            <p class="hint">💡 Pista: es una fecha muy especial...</p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PANTALLA 2: PREGUNTA PRINCIPAL                               -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section id="screen-question" class="screen">
+
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+
+        <div class="card question-card">
+            <!-- Corazón grande animado -->
+            <div class="big-heart">💘</div>
+
+            <h2 class="question-title">¿Me amas? 💘</h2>
+            <p class="question-subtitle">Piénsalo bien antes de responder...</p>
+
+            <!-- Botones SÍ y NO -->
+            <div class="buttons-row">
+                <button class="btn btn-yes" id="btn-yes">
+                    <span>SÍ 💘</span>
+                </button>
+                <button class="btn btn-no" id="btn-no">
+                    <span>NO 💔</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PANTALLA 3: CARA LLORANDO (cuando selecciona NO)             -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section id="screen-crying" class="screen">
+
+        <div class="glow-circle glow-1"></div>
+
+        <div class="card crying-card">
+            <!-- Contenedor de la cara llorando -->
+            <div class="crying-face-container">
+                <div class="crying-face">😭</div>
+                <!-- Lágrimas animadas (generadas por JS) -->
+                <div id="tears-container" aria-hidden="true"></div>
+            </div>
+
+            <h2 class="crying-title">¿De verdad?</h2>
+            <p class="crying-message">Me rompiste el corazón... 💔</p>
+
+            <!-- Corazón roto animado -->
+            <div class="broken-heart">💔</div>
+
+            <!-- Barra de progreso del regreso -->
+            <div class="return-progress">
+                <div class="return-label">Regresando a la pregunta...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PANTALLA 4: CARTA DE AMOR (cuando selecciona SÍ)             -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section id="screen-love-letter" class="screen">
+
+        <!-- Estrellas decorativas -->
+        <div id="stars-container" aria-hidden="true"></div>
+
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+        <div class="glow-circle glow-3"></div>
+
+        <!-- Sobre / Carta animada -->
+        <div class="letter-scene">
+            <div class="envelope" id="envelope">
+                <!-- Parte trasera del sobre -->
+                <div class="envelope-back"></div>
+                <!-- Carta que sale del sobre -->
+                <div class="letter-paper" id="letter-paper">
+                    <div class="letter-content">
+                        <div class="letter-header">
+                            <span class="letter-deco">❀</span>
+                            <h3>Para Ti</h3>
+                            <span class="letter-deco">❀</span>
+                        </div>
+                        <!-- Mensaje con efecto de escritura -->
+                        <p id="typewriter-text" class="typewriter"></p>
+                        <div class="letter-signature">Con todo mi amor 💘</div>
+                    </div>
+                </div>
+                <!-- Parte frontal del sobre -->
+                <div class="envelope-front"></div>
+                <!-- Sello del sobre -->
+                <div class="envelope-seal" id="envelope-seal">💘</div>
+            </div>
+        </div>
+
+        <!-- Mensaje que aparece después de la animación del sobre -->
+        <div id="final-message" class="final-message hidden">
+            <h2 class="final-title">✨ Eres lo mejor que me ha pasado ✨</h2>
+            <p class="final-subtitle">Gracias por amarme tanto como yo te amo a ti 💘</p>
+            <div class="final-hearts">
+                <span>💘</span><span>💘</span><span>💘</span><span>💘</span><span>💘</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
